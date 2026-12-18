@@ -1,4 +1,4 @@
-// Saves NOAA and SNOTEL snow-on-the-ground readings to site/data/ground.json.
+// Saves NOAA and SNOTEL snow-on-the-ground readings, and Wisp's and Timberline's posted base, to site/data/ground.json.
 // Runs on GitHub on a schedule, because those feeds may refuse direct requests from a phone.
 import "../site/mountains.js";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -11,7 +11,16 @@ const get = async u => {
     } catch (e) { if (i === 2) throw e; await new Promise(r => setTimeout(r, 3000)); }
   }
 };
-const out = { updated: new Date().toISOString(), noaa: {}, snotel: {} };
+const out = { updated: new Date().toISOString(), noaa: {}, snotel: {}, reported: {} };
+// Resort-posted base depth, from the resorts' own public snow report pages (Wisp and Timberline).
+for (const m of MOUNTAINS.filter(m => m.reportedBase)) {
+  try {
+    const r = await fetch(m.snowReport, { signal: AbortSignal.timeout(30000),
+      headers: { "User-Agent": "SnowStake/1.0 (personal snow forecast; +https://github.com/PandaSlash/snow-stake)" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    out.reported[m.id] = { ...GROUND.parseReported[m.reportedBase](await r.text()), fetched: new Date().toISOString() };
+  } catch (e) { console.warn(`${m.name} reported base: ${e.message}`); }
+}
 for (const m of MOUNTAINS.filter(m => !m.snotel)) {
   try { out.noaa[m.id] = GROUND.parseNoaa(await get(GROUND.noaaUrl(m))); }
   catch (e) { console.warn(`${m.name}: ${e.message}`); }

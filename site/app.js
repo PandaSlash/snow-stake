@@ -140,7 +140,7 @@ async function loadGround() {
   if (location.protocol !== "file:") try { g = await getJSON("data/ground.json?" + Date.now()); } catch {}
   const age = g && (Object.keys(g.noaa).length || Object.keys(g.snotel).length) ? Date.now() - Date.parse(g.updated) : Infinity;
   if (age > 12 * 36e5) {
-    const live = { updated: new Date().toISOString(), noaa: {}, snotel: {} }, jobs = [];
+    const live = { updated: new Date().toISOString(), noaa: {}, snotel: {}, reported: g?.reported || state.ground?.reported || {} }, jobs = [];
     for (const m of MOUNTAINS) if (!m.snotel) jobs.push(getJSON(GROUND.noaaUrl(m)).then(j => { live.noaa[m.id] = GROUND.parseNoaa(j); }));
     const ids = MOUNTAINS.flatMap(m => m.snotel || []).map(s => s.id);
     if (ids.length) jobs.push(getJSON(GROUND.snotelUrl(ids)).then(j => { live.snotel = GROUND.parseSnotel(j); }));
@@ -309,7 +309,7 @@ function detailView(m) {
     `<h2>Totals</h2><table><tr><th>Period</th><th>Snow</th>${onMain ? "<th>Likely range</th>" : ""}</tr><tr><td>Last 24 hours (modeled)</td><td>${inch(d.last24)}</td>${onMain ? "<td></td>" : ""}</tr>` +
       [3, 5, 10].map(n => { const r = ens?.ranges[n]; return `<tr><td>Next ${n} days</td><td>${inch(total(d, n))}</td>${onMain ? `<td>${r ? (Math.round(r[1]) < 1 ? "0–1″" : `${Math.round(r[0])}–${Math.max(1, Math.round(r[1]))}″`) : ex.ens === "loading" ? "…" : "–"}</td>` : ""}</tr>`; }).join("") + `</table>` +
     (onMain ? `<p class="note" style="margin-top:8px">${ens ? `Likely range is the middle half of ${ens.count} runs of the European and American ensembles.` : ex.ens === "failed" ? "The likely range didn't load. Tap Refresh to try again." : ""}</p>` : "") +
-    groundView(m) +
+    groundView(m) + reportedView(m) +
     (m.home ? `<h2>Snowmaking weather</h2><div class="reading"><span class="num">${d.next72.filter(h => h.wbC != null && h.wbC <= -2.2).length} hr</span><span class="note">of the next 72 are cold and dry enough to make snow (wet-bulb 28° or lower). Resorts here depend on it.</span></div>` : "") +
     modelView(m, ex, nws) +
     `<h2>Day by day</h2><table><tr><th>Day</th><th>Snow</th><th>Rain</th>${onMain && ens ? "<th>6″+</th>" : ""}<th>Hi / Lo</th></tr>${d.days.map((y, i) => `<tr><td>${dayFmt(y.date, { weekday: "short", day: "numeric" })}</td><td class="${y.snow >= 1 ? "hit" : ""}">${y.missing ? "–" : inch(y.snow)}</td><td>${y.rain < .01 ? "–" : y.rain.toFixed(2) + "″"}</td>${onMain && ens ? `<td>${pct(ens.odds[i])}</td>` : ""}<td>${deg(y.hi)} / ${deg(y.lo)}</td></tr>`).join("")}</table>` +
@@ -330,6 +330,18 @@ function nowView(m, nws) {
   const gust = kmh(o.windGust), wind = kmh(o.windSpeed);
   return `<h2>Right now nearby</h2><div class="reading"><span class="num">${deg(t)}</span><span class="note"><strong>${esc(o.name)}</strong>${o.elevFt ? ` (${Math.round(o.elevFt).toLocaleString()} ft)` : ""}, ${(n => n < 1 ? "less than a mile" : n === 1 ? "1 mile" : n + " miles")(miles(m, { lat: o.geometry?.coordinates?.[1] ?? m.lat, lon: o.geometry?.coordinates?.[0] ?? m.lon }))} away${o.textDescription ? ". " + esc(o.textDescription) : ""}${wind != null ? `. Wind ${Math.round(wind)} mph` : ""}${gust != null ? `, gusts ${Math.round(gust)}` : ""}. Observed ${when(Date.parse(o.timestamp))}</span></div>` +
     (m.station ? `<p class="note"><a href="${m.station.url}" target="_blank" rel="noopener">${m.station.name}</a> reads the base directly.</p>` : "");
+}
+// The resort's own posted base: read by the scheduled job for Wisp and Timberline, a link for the rest.
+function reportedView(m) {
+  if (!m.snowReport) return "";
+  const link = `<div class="links"><a href="${m.snowReport}" target="_blank" rel="noopener">Snow report</a></div>`;
+  const head = `<h2>${m.home ? "Mountain reported base" : "Base depth"}</h2>`;
+  if (!m.reportedBase) return head + link + `<p class="note">The resort's site doesn't let apps read its report, so tap through to see the base it posts.</p>`;
+  const r = state.ground?.reported?.[m.id];
+  if (!r) return head + `<p class="note">The resort's number didn't load this time.</p>` + link;
+  const stale = Date.now() - Date.parse(r.fetched) > 2 * 864e5;
+  return head + `<div class="reading"><span class="num">${r.lo === r.hi ? r.lo : `${r.lo}–${r.hi}`}″</span><span class="note">Posted by ${m.name}${r.lo === r.hi ? "" : " (low to high)"}` +
+    `${r.posted ? `, updated ${when(Date.parse(r.posted))}` : ""}. Checked ${when(Date.parse(r.fetched))}${stale ? " (old: the scheduled check may have stopped)" : ""}. Usually includes machine-made snow.</span></div>` + link;
 }
 function groundView(m) {
   const g = state.ground, upd = g ? when(Date.parse(g.updated)) : "";
