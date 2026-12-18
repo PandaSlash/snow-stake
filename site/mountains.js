@@ -20,7 +20,7 @@ globalThis.MOUNTAINS = [
     lat: 39.0369, lon: -79.3964, main: 0, bands: [{ name: "Summit", ft: 4268 }], report: "https://timberlinemountain.com" },
   { id: "sevensprings", ratio: "kuchera", snowRef: [{ id: "USC00363928", name: "Hidden Valley", ft: 2876, lat: 40.04204, lon: -79.25661 }], obs: ["2G9"], name: "Seven Springs", place: "Laurel Highlands, Pennsylvania", home: true,
     lat: 40.0221, lon: -79.2938, main: 0, bands: [{ name: "Summit", ft: 2994 }], report: "https://www.7springs.com" },
-  { id: "whitetail", snowRef: [{ id: "USC00181790", name: "Hagerstown 1E", ft: 532, lat: 39.64034, lon: -77.69778 }], obs: ["KHGR"], name: "Whitetail", place: "Mercersburg, Pennsylvania", home: true,
+  { id: "whitetail", ratio: "kuchera", snowRef: [{ id: "USC00181790", name: "Hagerstown 1E", ft: 532, lat: 39.64034, lon: -77.69778 }], obs: ["KHGR"], name: "Whitetail", place: "Mercersburg, Pennsylvania", home: true,
     lat: 39.7456, lon: -77.9392, main: 0, bands: [{ name: "Summit", ft: 1800 }], report: "https://www.skiwhitetail.com" },
   { id: "roundtop", ratio: "kuchera", snowRef: [{ id: "USW00014711", name: "Harrisburg International Airport", ft: 299, lat: 40.1962, lon: -76.77249, dayEndsHour: 24 }], obs: ["KCXY"], name: "Roundtop", place: "Lewisberry, Pennsylvania", home: true,
     lat: 40.106, lon: -76.9264, main: 0, bands: [{ name: "Summit", ft: 1335 }], report: "https://www.skiroundtop.com" },
