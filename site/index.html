@@ -21,6 +21,9 @@
 [hidden] { display:none !important; }
 html { -webkit-text-size-adjust:100%; }
 body { font:17px/1.4 -apple-system, system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--sky); -webkit-tap-highlight-color:transparent; }
+/* faded photo behind everything; a fixed layer, since iPhone Safari ignores background-attachment: fixed */
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url(bg.webp) center 35% / cover no-repeat; opacity:var(--bg-fade); }
+:root { --bg-fade:.11; --soft:#3e5664; } @media (prefers-color-scheme: dark) { :root { --bg-fade:.13; --soft:#a3bac8; } }
 main { max-width:560px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 40px); }
 h1, h2, .num { font-family:ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", sans-serif; }
 button { font:inherit; color:inherit; background:none; border:0; padding:0; text-align:inherit; cursor:pointer; }
