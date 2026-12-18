@@ -1,0 +1,1345 @@
+{
+ "updated": "2026-12-18T13:40:30.767Z",
+ "seasons": [
+  [
+   "2024-11-01",
+   "2025-04-15"
+  ],
+  [
+   "2025-11-01",
+   "2026-04-15"
+  ],
+  [
+   "2026-11-01",
+   "2026-12-17"
+  ]
+ ],
+ "methods": {
+  "model": "Model's own snowfall (app today)",
+  "ten": "10:1",
+  "kuchera": "Kuchera",
+  "temp": "Temperature-based, 8 to 15:1"
+ },
+ "results": [
+  {
+   "mountain": "Wisp",
+   "mountainId": "wisp",
+   "station": "Oakland 1 SE",
+   "stationId": "USC00186620",
+   "stationFt": 2420,
+   "error": "fetch failed"
+  },
+  {
+   "mountain": "Timberline",
+   "mountainId": "timberline",
+   "station": "Davis 3SE",
+   "stationId": "USC00462211",
+   "stationFt": 3735,
+   "measuredTotal": 323.9,
+   "storms": {
+    "model": {
+     "storms": 24,
+     "percentOfMeasured": 22,
+     "typicalMissInches": 6.8,
+     "within30Percent": 0
+    },
+    "ten": {
+     "storms": 24,
+     "percentOfMeasured": 31,
+     "typicalMissInches": 5.9,
+     "within30Percent": 0
+    },
+    "kuchera": {
+     "storms": 24,
+     "percentOfMeasured": 44,
+     "typicalMissInches": 5.3,
+     "within30Percent": 4
+    },
+    "temp": {
+     "storms": 24,
+     "percentOfMeasured": 40,
+     "typicalMissInches": 5.3,
+     "within30Percent": 4
+    }
+   },
+   "ratioTest": {
+    "days": 1,
+    "measuredRatioMedian": 16.1,
+    "methods": {
+     "model": {
+      "days": 1,
+      "percentOfMeasured": 43,
+      "typicalMissInches": 1.6,
+      "typicalRatio": 7
+     },
+     "ten": {
+      "days": 1,
+      "percentOfMeasured": 62,
+      "typicalMissInches": 1.1,
+      "typicalRatio": 10
+     },
+     "kuchera": {
+      "days": 1,
+      "percentOfMeasured": 102,
+      "typicalMissInches": 0,
+      "typicalRatio": 16.4
+     },
+     "temp": {
+      "days": 1,
+      "percentOfMeasured": 86,
+      "typicalMissInches": 0.4,
+      "typicalRatio": 13.8
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2024-11-21",
+     "end": "2024-11-24",
+     "measured": 19.4,
+     "water": 2.17,
+     "model": 7.7,
+     "ten": 11.1,
+     "kuchera": 13.4,
+     "temp": 12.8
+    },
+    {
+     "start": "2024-11-29",
+     "end": "2024-12-07",
+     "measured": 19.3,
+     "water": 1.48,
+     "model": 3.2,
+     "ten": 4.5,
+     "kuchera": 6,
+     "temp": 5.5
+    },
+    {
+     "start": "2024-12-12",
+     "end": "2024-12-12",
+     "measured": 2.1,
+     "water": 0.35,
+     "model": 1,
+     "ten": 1.5,
+     "kuchera": 1.6,
+     "temp": 1.6
+    },
+    {
+     "start": "2024-12-19",
+     "end": "2024-12-25",
+     "measured": 7,
+     "water": 1.4,
+     "model": 0.9,
+     "ten": 1.3,
+     "kuchera": 1.5,
+     "temp": 1.5
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-25",
+     "measured": 73.1,
+     "water": 5.02,
+     "model": 14.1,
+     "ten": 20.2,
+     "kuchera": 32.5,
+     "temp": 27.6
+    },
+    {
+     "start": "2025-02-08",
+     "end": "2025-02-14",
+     "measured": 7.9,
+     "water": 1.61,
+     "model": 2.3,
+     "ten": 3.3,
+     "kuchera": 4.2,
+     "temp": 4
+    },
+    {
+     "start": "2025-02-17",
+     "end": "2025-02-22",
+     "measured": 17,
+     "water": 1.16,
+     "model": 3.4,
+     "ten": 4.9,
+     "kuchera": 8,
+     "temp": 6.4
+    },
+    {
+     "start": "2025-02-28",
+     "end": "2025-03-02",
+     "measured": 3.6,
+     "water": 0.3,
+     "model": 1.4,
+     "ten": 1.9,
+     "kuchera": 1.9,
+     "temp": 2
+    },
+    {
+     "start": "2025-03-06",
+     "end": "2025-03-09",
+     "measured": 6.5,
+     "water": 0.98,
+     "model": 1,
+     "ten": 1.4,
+     "kuchera": 1.4,
+     "temp": 1.5
+    },
+    {
+     "start": "2025-03-21",
+     "end": "2025-03-23",
+     "measured": 2.2,
+     "water": 0.31,
+     "model": 0.1,
+     "ten": 0.1,
+     "kuchera": 0.1,
+     "temp": 0.1
+    },
+    {
+     "start": "2025-11-10",
+     "end": "2025-11-12",
+     "measured": 14.7,
+     "water": 0.86,
+     "model": 2.8,
+     "ten": 4,
+     "kuchera": 6.5,
+     "temp": 5.5
+    },
+    {
+     "start": "2025-11-28",
+     "end": "2025-12-08",
+     "measured": 9.3,
+     "water": 1.34,
+     "model": 1.7,
+     "ten": 2.4,
+     "kuchera": 2.7,
+     "temp": 2.8
+    },
+    {
+     "start": "2025-12-11",
+     "end": "2025-12-15",
+     "measured": 19.9,
+     "water": 1.38,
+     "model": 5.5,
+     "ten": 7.8,
+     "kuchera": 11.5,
+     "temp": 9.7
+    },
+    {
+     "start": "2025-12-30",
+     "end": "2026-01-03",
+     "measured": 14.6,
+     "water": 0.9,
+     "model": 3.1,
+     "ten": 4.4,
+     "kuchera": 7.4,
+     "temp": 6
+    },
+    {
+     "start": "2026-01-12",
+     "end": "2026-01-12",
+     "measured": 2.1,
+     "water": 0.15,
+     "model": 0.4,
+     "ten": 0.6,
+     "kuchera": 0.9,
+     "temp": 0.8
+    },
+    {
+     "start": "2026-01-15",
+     "end": "2026-01-22",
+     "measured": 14.9,
+     "water": 0.9,
+     "model": 2.8,
+     "ten": 4,
+     "kuchera": 4.8,
+     "temp": 4.6
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-02-04",
+     "measured": 29.6,
+     "water": 2.73,
+     "model": 6.3,
+     "ten": 9,
+     "kuchera": 13.3,
+     "temp": 13.1
+    },
+    {
+     "start": "2026-02-07",
+     "end": "2026-02-08",
+     "measured": 7.8,
+     "water": 0.35,
+     "model": 1.5,
+     "ten": 2.1,
+     "kuchera": 3.7,
+     "temp": 3.1
+    },
+    {
+     "start": "2026-02-22",
+     "end": "2026-02-27",
+     "measured": 17.2,
+     "water": 1,
+     "model": 4.2,
+     "ten": 6.1,
+     "kuchera": 9,
+     "temp": 7.8
+    },
+    {
+     "start": "2026-03-17",
+     "end": "2026-03-18",
+     "measured": 10.2,
+     "water": 0.61,
+     "model": 2.9,
+     "ten": 4.1,
+     "kuchera": 5.7,
+     "temp": 5.1
+    },
+    {
+     "start": "2026-11-13",
+     "end": "2026-11-16",
+     "measured": 4.8,
+     "water": 0.95,
+     "model": 0,
+     "ten": 0,
+     "kuchera": 0,
+     "temp": 0
+    },
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-28",
+     "measured": 3.6,
+     "water": 2.19,
+     "model": 0.8,
+     "ten": 1.1,
+     "kuchera": 1,
+     "temp": 1.2
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "measured": 3.2,
+     "water": 0.29,
+     "model": 0.6,
+     "ten": 0.9,
+     "kuchera": 1.1,
+     "temp": 1
+    },
+    {
+     "start": "2026-12-16",
+     "end": "2026-12-17",
+     "measured": 6.1,
+     "water": 0.49,
+     "model": 1,
+     "ten": 1.5,
+     "kuchera": 2.4,
+     "temp": 2
+    }
+   ],
+   "closest": "kuchera"
+  },
+  {
+   "mountain": "Timberline",
+   "mountainId": "timberline",
+   "station": "Canaan Valley #2",
+   "stationId": "USC00461397",
+   "stationFt": 3254,
+   "measuredTotal": 256.4,
+   "storms": {
+    "model": {
+     "storms": 20,
+     "percentOfMeasured": 23,
+     "typicalMissInches": 5.1,
+     "within30Percent": 0
+    },
+    "ten": {
+     "storms": 20,
+     "percentOfMeasured": 32,
+     "typicalMissInches": 4.5,
+     "within30Percent": 10
+    },
+    "kuchera": {
+     "storms": 20,
+     "percentOfMeasured": 43,
+     "typicalMissInches": 3.7,
+     "within30Percent": 10
+    },
+    "temp": {
+     "storms": 20,
+     "percentOfMeasured": 41,
+     "typicalMissInches": 4,
+     "within30Percent": 10
+    }
+   },
+   "ratioTest": {
+    "days": 0,
+    "measuredRatioMedian": null,
+    "methods": {
+     "model": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "ten": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "kuchera": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "temp": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2024-11-22",
+     "end": "2024-11-23",
+     "measured": 18.4,
+     "water": 1.9,
+     "model": 7.1,
+     "ten": 10.1,
+     "kuchera": 11.4,
+     "temp": 11.3
+    },
+    {
+     "start": "2024-11-29",
+     "end": "2024-12-07",
+     "measured": 16.3,
+     "water": 1.3,
+     "model": 2.5,
+     "ten": 3.6,
+     "kuchera": 4.3,
+     "temp": 4.1
+    },
+    {
+     "start": "2024-12-12",
+     "end": "2024-12-12",
+     "measured": 2.2,
+     "water": 0.21,
+     "model": 0.6,
+     "ten": 0.9,
+     "kuchera": 0.9,
+     "temp": 0.9
+    },
+    {
+     "start": "2024-12-19",
+     "end": "2024-12-25",
+     "measured": 4,
+     "water": 0.93,
+     "model": 0.8,
+     "ten": 1.2,
+     "kuchera": 1.3,
+     "temp": 1.3
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-21",
+     "measured": 64,
+     "water": 4.55,
+     "model": 11.5,
+     "ten": 16.5,
+     "kuchera": 25.3,
+     "temp": 21.8
+    },
+    {
+     "start": "2025-02-12",
+     "end": "2025-02-14",
+     "measured": 3.4,
+     "water": 0.72,
+     "model": 1.9,
+     "ten": 2.7,
+     "kuchera": 3.4,
+     "temp": 3.1
+    },
+    {
+     "start": "2025-02-17",
+     "end": "2025-02-22",
+     "measured": 11.6,
+     "water": 0.82,
+     "model": 3.1,
+     "ten": 4.4,
+     "kuchera": 6.2,
+     "temp": 5.5
+    },
+    {
+     "start": "2025-02-28",
+     "end": "2025-03-02",
+     "measured": 2.8,
+     "water": 0.33,
+     "model": 0.8,
+     "ten": 1.2,
+     "kuchera": 0.8,
+     "temp": 1.1
+    },
+    {
+     "start": "2025-03-06",
+     "end": "2025-03-09",
+     "measured": 5.5,
+     "water": 0.84,
+     "model": 0.7,
+     "ten": 1,
+     "kuchera": 0.9,
+     "temp": 1
+    },
+    {
+     "start": "2025-11-10",
+     "end": "2025-11-12",
+     "measured": 12.6,
+     "water": 0.71,
+     "model": 1.8,
+     "ten": 2.6,
+     "kuchera": 4.1,
+     "temp": 3.5
+    },
+    {
+     "start": "2025-12-30",
+     "end": "2026-01-02",
+     "measured": 14.1,
+     "water": 0.91,
+     "model": 2.6,
+     "ten": 3.7,
+     "kuchera": 6,
+     "temp": 5
+    },
+    {
+     "start": "2026-01-15",
+     "end": "2026-01-19",
+     "measured": 6,
+     "water": 0.37,
+     "model": 1,
+     "ten": 1.5,
+     "kuchera": 1.8,
+     "temp": 1.7
+    },
+    {
+     "start": "2026-01-22",
+     "end": "2026-01-22",
+     "measured": 2,
+     "water": 0.26,
+     "model": 0.9,
+     "ten": 1.3,
+     "kuchera": 1,
+     "temp": 1.3
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-02-04",
+     "measured": 15.6,
+     "water": 3.19,
+     "model": 7.8,
+     "ten": 11.1,
+     "kuchera": 14.5,
+     "temp": 16.1
+    },
+    {
+     "start": "2026-02-07",
+     "end": "2026-02-07",
+     "measured": 6.1,
+     "water": 0.33,
+     "model": 0.9,
+     "ten": 1.3,
+     "kuchera": 2.3,
+     "temp": 1.9
+    },
+    {
+     "start": "2026-02-22",
+     "end": "2026-02-27",
+     "measured": 24.8,
+     "water": 1.07,
+     "model": 3.6,
+     "ten": 5.1,
+     "kuchera": 6.2,
+     "temp": 6.1
+    },
+    {
+     "start": "2026-03-17",
+     "end": "2026-03-18",
+     "measured": 8,
+     "water": 0.71,
+     "model": 2.6,
+     "ten": 3.7,
+     "kuchera": 4.8,
+     "temp": 4.4
+    },
+    {
+     "start": "2026-11-13",
+     "end": "2026-11-16",
+     "measured": 2,
+     "water": 0.71,
+     "model": 0,
+     "ten": 0,
+     "kuchera": 0,
+     "temp": 0
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "measured": 2.6,
+     "water": 0.3,
+     "model": 0.4,
+     "ten": 0.5,
+     "kuchera": 0.5,
+     "temp": 0.5
+    },
+    {
+     "start": "2026-12-16",
+     "end": "2026-12-17",
+     "measured": 5.5,
+     "water": 0.26,
+     "model": 0.9,
+     "ten": 1.3,
+     "kuchera": 1.9,
+     "temp": 1.7
+    }
+   ],
+   "closest": "kuchera"
+  },
+  {
+   "mountain": "Seven Springs",
+   "mountainId": "sevensprings",
+   "station": "Hidden Valley",
+   "stationId": "USC00363928",
+   "stationFt": 2876,
+   "measuredTotal": 258.7,
+   "storms": {
+    "model": {
+     "storms": 23,
+     "percentOfMeasured": 29,
+     "typicalMissInches": 4.5,
+     "within30Percent": 5
+    },
+    "ten": {
+     "storms": 23,
+     "percentOfMeasured": 42,
+     "typicalMissInches": 3.4,
+     "within30Percent": 14
+    },
+    "kuchera": {
+     "storms": 23,
+     "percentOfMeasured": 55,
+     "typicalMissInches": 2.8,
+     "within30Percent": 14
+    },
+    "temp": {
+     "storms": 23,
+     "percentOfMeasured": 52,
+     "typicalMissInches": 2.8,
+     "within30Percent": 14
+    }
+   },
+   "ratioTest": {
+    "days": 2,
+    "measuredRatioMedian": 8.2,
+    "methods": {
+     "model": {
+      "days": 2,
+      "percentOfMeasured": 140,
+      "typicalMissInches": 1.8,
+      "typicalRatio": 7
+     },
+     "ten": {
+      "days": 2,
+      "percentOfMeasured": 200,
+      "typicalMissInches": 2.5,
+      "typicalRatio": 10
+     },
+     "kuchera": {
+      "days": 2,
+      "percentOfMeasured": 256,
+      "typicalMissInches": 3.5,
+      "typicalRatio": 12
+     },
+     "temp": {
+      "days": 2,
+      "percentOfMeasured": 235,
+      "typicalMissInches": 3.1,
+      "typicalRatio": 11.4
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2024-11-21",
+     "end": "2024-11-24",
+     "measured": 16.9,
+     "water": 3.41,
+     "model": 11,
+     "ten": 15.7,
+     "kuchera": 16.4,
+     "temp": 17.1
+    },
+    {
+     "start": "2024-11-28",
+     "end": "2024-11-30",
+     "measured": 3.3,
+     "water": 1.63,
+     "model": 1.1,
+     "ten": 1.6,
+     "kuchera": 1.1,
+     "temp": 1.6
+    },
+    {
+     "start": "2024-12-04",
+     "end": "2024-12-06",
+     "measured": 10.2,
+     "water": 1.01,
+     "model": 1.6,
+     "ten": 2.3,
+     "kuchera": 3.1,
+     "temp": 2.8
+    },
+    {
+     "start": "2024-12-12",
+     "end": "2024-12-12",
+     "measured": 1.1,
+     "water": 0.41,
+     "model": 1.7,
+     "ten": 2.5,
+     "kuchera": 2.7,
+     "temp": 2.8
+    },
+    {
+     "start": "2024-12-19",
+     "end": "2024-12-24",
+     "measured": 6.9,
+     "water": 0.66,
+     "model": 1.6,
+     "ten": 2.3,
+     "kuchera": 3.1,
+     "temp": 2.8
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-25",
+     "measured": 60.3,
+     "water": 3.61,
+     "model": 11.5,
+     "ten": 16.4,
+     "kuchera": 26.5,
+     "temp": 22.5
+    },
+    {
+     "start": "2025-02-09",
+     "end": "2025-02-17",
+     "measured": 19.8,
+     "water": 3.62,
+     "model": 5.2,
+     "ten": 7.5,
+     "kuchera": 8.4,
+     "temp": 8.9
+    },
+    {
+     "start": "2025-02-20",
+     "end": "2025-02-22",
+     "measured": 6.3,
+     "water": 0.15,
+     "model": 0.6,
+     "ten": 0.9,
+     "kuchera": 1.9,
+     "temp": 1.3
+    },
+    {
+     "start": "2025-02-26",
+     "end": "2025-03-03",
+     "measured": 3.2,
+     "water": 0.52,
+     "model": 0.7,
+     "ten": 1,
+     "kuchera": 1.1,
+     "temp": 1.1
+    },
+    {
+     "start": "2025-03-06",
+     "end": "2025-03-08",
+     "measured": 4.6,
+     "water": 0.65,
+     "model": 0.9,
+     "ten": 1.2,
+     "kuchera": 1.5,
+     "temp": 1.4
+    },
+    {
+     "start": "2025-12-02",
+     "end": "2025-12-03",
+     "measured": 6.6,
+     "water": 0.74,
+     "model": 2.1,
+     "ten": 3,
+     "kuchera": 3.8,
+     "temp": 3.8
+    },
+    {
+     "start": "2025-12-11",
+     "end": "2025-12-16",
+     "measured": 23.7,
+     "water": 2.57,
+     "model": 6,
+     "ten": 8.5,
+     "kuchera": 11.7,
+     "temp": 10.5
+    },
+    {
+     "start": "2025-12-20",
+     "end": "2025-12-20",
+     "measured": 1,
+     "water": 0.38,
+     "model": 0.9,
+     "ten": 1.2,
+     "kuchera": 2,
+     "temp": 1.7
+    },
+    {
+     "start": "2025-12-30",
+     "end": "2026-01-02",
+     "measured": 15,
+     "water": 1.02,
+     "model": 2.5,
+     "ten": 3.5,
+     "kuchera": 6,
+     "temp": 4.8
+    },
+    {
+     "start": "2026-01-12",
+     "end": "2026-01-12",
+     "measured": 2.6,
+     "water": 0.18,
+     "model": 0.3,
+     "ten": 0.5,
+     "kuchera": 0.8,
+     "temp": 0.7
+    },
+    {
+     "start": "2026-01-15",
+     "end": "2026-01-22",
+     "measured": 12.3,
+     "water": 0.98,
+     "model": 5.1,
+     "ten": 7.3,
+     "kuchera": 7.8,
+     "temp": 8.1
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-02-04",
+     "measured": 22.3,
+     "water": 1.57,
+     "model": 7,
+     "ten": 10,
+     "kuchera": 15.4,
+     "temp": 15
+    },
+    {
+     "start": "2026-02-07",
+     "end": "2026-02-07",
+     "measured": 3.2,
+     "water": 0.18,
+     "model": 0.8,
+     "ten": 1.2,
+     "kuchera": 2,
+     "temp": 1.7
+    },
+    {
+     "start": "2026-02-22",
+     "end": "2026-02-26",
+     "measured": 13,
+     "water": 0.95,
+     "model": 3.1,
+     "ten": 4.4,
+     "kuchera": 6.1,
+     "temp": 5.4
+    },
+    {
+     "start": "2026-03-17",
+     "end": "2026-03-18",
+     "measured": 7.7,
+     "water": 0.95,
+     "model": 3.3,
+     "ten": 4.7,
+     "kuchera": 6.6,
+     "temp": 5.9
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "measured": 4,
+     "water": 0.41,
+     "model": 1.2,
+     "ten": 1.7,
+     "kuchera": 1.5,
+     "temp": 1.7
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "measured": 2,
+     "water": 0.15,
+     "model": 1.4,
+     "ten": 2,
+     "kuchera": 2.1,
+     "temp": 2.1
+    },
+    {
+     "start": "2026-12-16",
+     "end": "2026-12-17",
+     "measured": 4,
+     "water": 0.83,
+     "model": 3.4,
+     "ten": 4.8,
+     "kuchera": 6.4,
+     "temp": 5.7
+    }
+   ],
+   "closest": "kuchera"
+  },
+  {
+   "mountain": "Whitetail",
+   "mountainId": "whitetail",
+   "station": "Hagerstown 1E",
+   "stationId": "USC00181790",
+   "stationFt": 532,
+   "measuredTotal": 27.5,
+   "storms": {
+    "model": {
+     "storms": 7,
+     "percentOfMeasured": 66,
+     "typicalMissInches": 1.4,
+     "within30Percent": 33
+    },
+    "ten": {
+     "storms": 7,
+     "percentOfMeasured": 95,
+     "typicalMissInches": 1.5,
+     "within30Percent": 50
+    },
+    "kuchera": {
+     "storms": 7,
+     "percentOfMeasured": 97,
+     "typicalMissInches": 1.6,
+     "within30Percent": 17
+    },
+    "temp": {
+     "storms": 7,
+     "percentOfMeasured": 117,
+     "typicalMissInches": 1.5,
+     "within30Percent": 33
+    }
+   },
+   "ratioTest": {
+    "days": 0,
+    "measuredRatioMedian": null,
+    "methods": {
+     "model": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "ten": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "kuchera": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "temp": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2024-12-15",
+     "end": "2024-12-16",
+     "measured": 2,
+     "water": 0.6,
+     "model": 0.4,
+     "ten": 0.6,
+     "kuchera": 0.3,
+     "temp": 0.5
+    },
+    {
+     "start": "2025-01-06",
+     "end": "2025-01-07",
+     "measured": 4.7,
+     "water": 0.39,
+     "model": 1.6,
+     "ten": 2.2,
+     "kuchera": 3.1,
+     "temp": 2.8
+    },
+    {
+     "start": "2025-01-19",
+     "end": "2025-01-20",
+     "measured": 3.9,
+     "water": 0.2,
+     "model": 1.7,
+     "ten": 2.4,
+     "kuchera": 2.2,
+     "temp": 2.5
+    },
+    {
+     "start": "2025-02-11",
+     "end": "2025-02-12",
+     "measured": 2.4,
+     "water": 0.22,
+     "model": 1.3,
+     "ten": 1.9,
+     "kuchera": 2.1,
+     "temp": 2
+    },
+    {
+     "start": "2025-11-30",
+     "end": "2025-12-03",
+     "measured": 0.8,
+     "water": 0.65,
+     "model": 2.2,
+     "ten": 3.2,
+     "kuchera": 2.4,
+     "temp": 3.2
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-01-26",
+     "measured": 7,
+     "water": 1.4,
+     "model": 6.4,
+     "ten": 9.1,
+     "kuchera": 10.7,
+     "temp": 13.6
+    },
+    {
+     "start": "2026-02-22",
+     "end": "2026-02-23",
+     "measured": 2.3,
+     "water": 0.61,
+     "model": 1.8,
+     "ten": 2.6,
+     "kuchera": 1.5,
+     "temp": 2.5
+    }
+   ],
+   "closest": "model"
+  },
+  {
+   "mountain": "Roundtop",
+   "mountainId": "roundtop",
+   "station": "Harrisburg International Airport",
+   "stationId": "USW00014711",
+   "stationFt": 299,
+   "measuredTotal": 39.2,
+   "storms": {
+    "model": {
+     "storms": 8,
+     "percentOfMeasured": 62,
+     "typicalMissInches": 1.7,
+     "within30Percent": 29
+    },
+    "ten": {
+     "storms": 8,
+     "percentOfMeasured": 88,
+     "typicalMissInches": 1.2,
+     "within30Percent": 29
+    },
+    "kuchera": {
+     "storms": 8,
+     "percentOfMeasured": 93,
+     "typicalMissInches": 0.9,
+     "within30Percent": 57
+    },
+    "temp": {
+     "storms": 8,
+     "percentOfMeasured": 107,
+     "typicalMissInches": 1.2,
+     "within30Percent": 29
+    }
+   },
+   "ratioTest": {
+    "days": 0,
+    "measuredRatioMedian": null,
+    "methods": {
+     "model": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "ten": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "kuchera": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "temp": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2025-01-06",
+     "end": "2025-01-06",
+     "measured": 2,
+     "water": 0.15,
+     "model": 1,
+     "ten": 1.5,
+     "kuchera": 2.1,
+     "temp": 1.9
+    },
+    {
+     "start": "2025-01-19",
+     "end": "2025-01-19",
+     "measured": 6.8,
+     "water": 0.37,
+     "model": 2.3,
+     "ten": 3.3,
+     "kuchera": 3.7,
+     "temp": 3.7
+    },
+    {
+     "start": "2025-02-06",
+     "end": "2025-02-08",
+     "measured": 0.2,
+     "water": 0.73,
+     "model": 2.2,
+     "ten": 3.1,
+     "kuchera": 2.6,
+     "temp": 3.4
+    },
+    {
+     "start": "2025-11-30",
+     "end": "2025-12-02",
+     "measured": 2.2,
+     "water": 0.65,
+     "model": 2.4,
+     "ten": 3.4,
+     "kuchera": 2.8,
+     "temp": 3.4
+    },
+    {
+     "start": "2025-12-13",
+     "end": "2025-12-15",
+     "measured": 2.5,
+     "water": 0.17,
+     "model": 2.5,
+     "ten": 3.5,
+     "kuchera": 2.8,
+     "temp": 3.6
+    },
+    {
+     "start": "2026-01-17",
+     "end": "2026-01-18",
+     "measured": 2.6,
+     "water": 0.19,
+     "model": 1,
+     "ten": 1.5,
+     "kuchera": 1.4,
+     "temp": 1.5
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-01-25",
+     "measured": 12.5,
+     "water": 1.49,
+     "model": 6.9,
+     "ten": 9.8,
+     "kuchera": 12.8,
+     "temp": 14.8
+    },
+    {
+     "start": "2026-02-22",
+     "end": "2026-02-23",
+     "measured": 3.2,
+     "water": 0.59,
+     "model": 1.4,
+     "ten": 2,
+     "kuchera": 1.4,
+     "temp": 1.9
+    }
+   ],
+   "closest": "kuchera"
+  },
+  {
+   "mountain": "Liberty",
+   "mountainId": "liberty",
+   "station": "Cashtown 1S",
+   "stationId": "USC00363226",
+   "stationFt": 710,
+   "measuredTotal": 37.6,
+   "storms": {
+    "model": {
+     "storms": 9,
+     "percentOfMeasured": 60,
+     "typicalMissInches": 1.3,
+     "within30Percent": 38
+    },
+    "ten": {
+     "storms": 9,
+     "percentOfMeasured": 86,
+     "typicalMissInches": 1.3,
+     "within30Percent": 50
+    },
+    "kuchera": {
+     "storms": 9,
+     "percentOfMeasured": 87,
+     "typicalMissInches": 1.1,
+     "within30Percent": 50
+    },
+    "temp": {
+     "storms": 9,
+     "percentOfMeasured": 103,
+     "typicalMissInches": 1.4,
+     "within30Percent": 50
+    }
+   },
+   "ratioTest": {
+    "days": 0,
+    "measuredRatioMedian": null,
+    "methods": {
+     "model": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "ten": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "kuchera": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     },
+     "temp": {
+      "days": 0,
+      "percentOfMeasured": null,
+      "typicalMissInches": null,
+      "typicalRatio": null
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2024-12-16",
+     "end": "2024-12-16",
+     "measured": 2.4,
+     "water": 0.51,
+     "model": 2.1,
+     "ten": 3.1,
+     "kuchera": 2.4,
+     "temp": 3.1
+    },
+    {
+     "start": "2025-01-04",
+     "end": "2025-01-07",
+     "measured": 4.8,
+     "water": 0.39,
+     "model": 1.8,
+     "ten": 2.6,
+     "kuchera": 3.7,
+     "temp": 3.4
+    },
+    {
+     "start": "2025-01-20",
+     "end": "2025-01-20",
+     "measured": 5.8,
+     "water": 0.3,
+     "model": 1.5,
+     "ten": 2.2,
+     "kuchera": 2.4,
+     "temp": 2.4
+    },
+    {
+     "start": "2025-02-12",
+     "end": "2025-02-13",
+     "measured": 2.9,
+     "water": 0.48,
+     "model": 1.8,
+     "ten": 2.6,
+     "kuchera": 3,
+     "temp": 2.9
+    },
+    {
+     "start": "2025-02-16",
+     "end": "2025-02-16",
+     "measured": 2.2,
+     "water": 0.66,
+     "model": 0.9,
+     "ten": 1.3,
+     "kuchera": 1.1,
+     "temp": 1.4
+    },
+    {
+     "start": "2025-12-01",
+     "end": "2025-12-03",
+     "measured": 1.5,
+     "water": 0.52,
+     "model": 2.2,
+     "ten": 3.2,
+     "kuchera": 2.6,
+     "temp": 3.3
+    },
+    {
+     "start": "2025-12-14",
+     "end": "2025-12-14",
+     "measured": 3.8,
+     "water": 0.14,
+     "model": 1.1,
+     "ten": 1.6,
+     "kuchera": 1.3,
+     "temp": 1.6
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-01-26",
+     "measured": 7.6,
+     "water": 1.21,
+     "model": 6.2,
+     "ten": 8.9,
+     "kuchera": 10.5,
+     "temp": 13.3
+    },
+    {
+     "start": "2026-02-23",
+     "end": "2026-02-23",
+     "measured": 3.5,
+     "water": 0.57,
+     "model": 2.9,
+     "ten": 4.2,
+     "kuchera": 3.2,
+     "temp": 4.2
+    }
+   ],
+   "closest": "kuchera"
+  }
+ ]
+}
