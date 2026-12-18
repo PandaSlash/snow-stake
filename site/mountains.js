@@ -7,10 +7,10 @@
 // `byElevation: true` splits rain from snow at each band (only worth it on big verticals).
 // `snowReport`: the resort's own snow report page, linked as "Snow report".
 // `reportedBase`: read the resort's posted base depth from that page in the scheduled job (scripts/update-ground.mjs has
-//   one reader per site: "wisp", "timberline"). Vail's sites block automated requests, so those are a link only.
+//   one reader per site: "wisp", "timberline", "camelback"); `reportedFrom` reads another page instead. Vail's sites block automated requests, so those are a link only.
 // `camsPage`: the resort's live cam page. `cams`: players that may be shown inside the app (opened full screen on a tap);
 //   `still` is an optional preview photo. Vail's cam host (Brownrice) and Timberline's (HDRelay) only play on the resorts'
-//   own sites, so those are a link. Only Wisp's (resortcams.com) play in the app.
+//   own sites, so those are a link. Wisp's (resortcams.com) and Camelback's (WetMet) play in the app.
 globalThis.MOUNTAINS = [
   { id: "whistler", name: "Whistler Blackcomb", place: "British Columbia", home: false,
     lat: 50.07, lon: -122.95, byElevation: true, main: 1,
@@ -34,6 +34,12 @@ globalThis.MOUNTAINS = [
     lat: 40.106, lon: -76.9264, main: 0, bands: [{ name: "Summit", ft: 1335 }], report: "https://www.skiroundtop.com", camsPage: "https://www.skiroundtop.com/the-mountain/mountain-conditions/mountain-cams.aspx", snowReport: "https://www.skiroundtop.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx" },
   { id: "liberty", ratio: "kuchera", snowRef: [{ id: "USC00363226", name: "Cashtown 1S", ft: 710, lat: 39.88146, lon: -77.35063 }], obs: ["KXIF", "XIF", "KRSP", "KHGR"], name: "Liberty", place: "Carroll Valley, Pennsylvania", home: true,
     lat: 39.7585, lon: -77.368, main: 0, bands: [{ name: "Summit", ft: 1190 }], report: "https://www.libertymountainresort.com", camsPage: "https://www.libertymountainresort.com/the-mountain/mountain-conditions/mountain-cams.aspx", snowReport: "https://www.libertymountainresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx" },
+  { id: "camelback", ratio: "kuchera", snowRef: [{ id: "US1PAMN0016", name: "Mount Pocono 0.7 N", ft: 1890, lat: 41.13191, lon: -75.35805 }, { id: "USC00361207", name: "Canadensis East", ft: 1111, lat: 41.1898, lon: -75.2383 }], obs: ["KMPO"], name: "Camelback", place: "Tannersville, Pennsylvania (Poconos)", home: true,
+    lat: 41.0409, lon: -75.3527, main: 0, bands: [{ name: "Summit", ft: 2133 }], report: "https://www.camelbackresort.com", snowReport: "https://www.camelbackresort.com/snow-report-conditions", reportedBase: "camelback", reportedFrom: "https://conditions.camelbackresort.com/conditions/snow-report/", camsPage: "https://www.camelbackresort.com/resort-information/live-cameras",
+    cams: [{ name: "Base Area", note: "Base lodge and lower slopes", embed: "https://api.wetmet.net/widgets/stream/frame.php?uid=7db2868a418b5b0f3344cc99e827e9c1" },
+      { name: "Sunbowl", note: "Sunbowl area", embed: "https://api.wetmet.net/widgets/stream/frame.php?uid=87ad025e1bcc5a85742ec231f3c0c758" },
+      { name: "Trails End", note: "Bottom of the trails", embed: "https://api.wetmet.net/widgets/stream/frame.php?uid=53cf5492578b967abf5b7a3ca67ad0c9" },
+      { name: "Snow Tubing", note: "Tubing hill", embed: "https://api.wetmet.net/widgets/stream/frame.php?uid=3215d5a1e6fdb73f7b162d4a26f4557a" }] },
 ];
 
 // Snow on the ground. Used by the app and by the scheduled GitHub job.
@@ -67,6 +73,21 @@ globalThis.GROUND = {
       const lo = v("Base Lo"), hi = v("Base Hi");
       if (lo == null && hi == null) throw new Error("Base Lo/Hi not found on the page");
       return { lo: +(lo ?? hi), hi: +(hi ?? lo), posted: null };
+    },
+    // conditions.camelbackresort.com (the report inside Camelback's snow report page). Blank before the season: lo/hi null.
+    camelback(html) {
+      const dd = html.match(/<dt>\s*Base Depth\s*<\/dt>\s*<dd>([^<]*)<\/dd>/i);
+      if (!dd) throw new Error("Base Depth not found on the page");
+      const n = (dd[1].match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      // "10:15am, November 05, 2026", Eastern time.
+      const u = html.match(/Updated:\s*<\/dd>\s*<dd>\s*(\d+):(\d+)\s*(am|pm),\s*([A-Za-z]+ \d+, \d{4})/i);
+      let posted = null;
+      if (u) {
+        const t = Date.parse(`${u[4]} 00:00 UTC`) + ((+u[1] % 12 + (/pm/i.test(u[3]) ? 12 : 0)) * 60 + +u[2]) * 6e4;
+        const off = new Date(t).toLocaleString("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" }).match(/GMT([+-]\d+)/);
+        if (!isNaN(t)) posted = new Date(t - (off ? +off[1] : -5) * 36e5).toISOString();
+      }
+      return { lo: n.length ? Math.min(...n) : null, hi: n.length ? Math.max(...n) : null, posted };
     },
   },
   parseSnotel(j) {

@@ -1,6 +1,6 @@
 # Snow Stake
 
-Ten-day snowfall forecasts for Whistler Blackcomb, Wisp, Timberline (WV), Seven Springs, Whitetail, Roundtop and Liberty. It installs on an iPhone from Safari. No Mac, App Store account or API key needed.
+Ten-day snowfall forecasts for Whistler Blackcomb, Wisp, Timberline (WV), Seven Springs, Whitetail, Roundtop, Liberty and Camelback. It installs on an iPhone from Safari. No Mac, App Store account or API key needed.
 
 **Try it on your PC first:** unzip the folder and double-click `site/index.html`. Snow on the ground may be blank until the app is on GitHub.
 
@@ -32,6 +32,6 @@ To run it: open the **Actions** tab, choose **Snow ratio check**, then **Run wor
 
 Each ski day runs 6 PM the evening before to 6 PM, split into an overnight bar and a daytime bar. Bars are blue for snow, green for rain, blue-and-green stripes for a mix, and orange for a 6"+ day. A rainy day's bar counts each inch of rain as 10 inches, so it still shows.
 
-Whistler's rain/snow split is calculated here, hour by hour, from the wet-bulb temperature at each elevation. For the other mountains the weather model decides how much of the water falls as snow, and the method the Snow ratio check picked turns it into inches: Kuchera for Timberline, Seven Springs, Whitetail, Roundtop and Liberty, and temperature-based 8 to 15:1 for Wisp.
+Whistler's rain/snow split is calculated here, hour by hour, from the wet-bulb temperature at each elevation. For the other mountains the weather model decides how much of the water falls as snow, and the method the Snow ratio check picked turns it into inches: Kuchera for Timberline, Seven Springs, Whitetail, Roundtop, Liberty and Camelback, and temperature-based 8 to 15:1 for Wisp.
 
 GitHub refreshes the snow-on-the-ground readings four times a day. It pauses scheduled jobs in public repositories after 60 days without activity; if that happens, press **Enable workflow** in the Actions tab.

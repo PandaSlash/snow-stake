@@ -354,7 +354,7 @@ function openCam(c, from) {
 }
 function closeCam() { document.querySelector(".cam-view")?.remove(); document.body.classList.remove("cam-open"); }
 addEventListener("keydown", e => { if (e.key === "Escape") closeCam(); });
-// The resort's own posted base: read by the scheduled job for Wisp and Timberline, a link for the rest.
+// The resort's own posted base: read by the scheduled job for Wisp, Timberline and Camelback, a link for the rest.
 function reportedView(m) {
   if (!m.snowReport) return "";
   const link = `<div class="links"><a href="${m.snowReport}" target="_blank" rel="noopener">Snow report</a></div>`;
@@ -363,6 +363,7 @@ function reportedView(m) {
   const r = state.ground?.reported?.[m.id];
   if (!r) return head + `<p class="note">The resort's number didn't load this time.</p>` + link;
   const stale = Date.now() - Date.parse(r.fetched) > 2 * 864e5;
+  if (r.lo == null) return head + `<p class="note">${m.name} hasn't posted a base depth${r.posted ? ` (its report was last updated ${when(Date.parse(r.posted))})` : ""}. Checked ${when(Date.parse(r.fetched))}.</p>` + link;
   return head + `<div class="reading"><span class="num">${r.lo === r.hi ? r.lo : `${r.lo}–${r.hi}`}″</span><span class="note">Posted by ${m.name}${r.lo === r.hi ? "" : " (low to high)"}` +
     `${r.posted ? `, updated ${when(Date.parse(r.posted))}` : ""}. Checked ${when(Date.parse(r.fetched))}${stale ? " (old: the scheduled check may have stopped)" : ""}. Usually includes machine-made snow.</span></div>` + link;
 }
