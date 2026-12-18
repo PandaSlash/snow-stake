@@ -9,7 +9,8 @@
 // `reportedBase`: read the resort's posted base depth from that page in the scheduled job (scripts/update-ground.mjs has
 //   one reader per site: "wisp", "timberline"). Vail's sites block automated requests, so those are a link only.
 // `camsPage`: the resort's live cam page. `cams`: players that may be shown inside the app (opened full screen on a tap);
-//   `still` is an optional preview photo. Vail's cam host (Brownrice) only plays on the resorts' own sites, so those are a link.
+//   `still` is an optional preview photo. Vail's cam host (Brownrice) and Timberline's (HDRelay) only play on the resorts'
+//   own sites, so those are a link. Only Wisp's (resortcams.com) play in the app.
 globalThis.MOUNTAINS = [
   { id: "whistler", name: "Whistler Blackcomb", place: "British Columbia", home: false,
     lat: 50.07, lon: -122.95, byElevation: true, main: 1,
@@ -24,9 +25,7 @@ globalThis.MOUNTAINS = [
       { name: "Mountain Park Cam", note: "Snow tubing hill", embed: "https://www.resortcams.com/webcams/wisp-resort-mountain-park/iframe?autoplay=1", still: "https://ftp.resortcams.com/wisp-resort-mountain-park/image.jpg" }],
     station: { name: "Wisp's weather station and live camera", url: "https://owc.enterprise.earthnetworks.com/OnlineWeatherCenter.aspx?aid=3183" } },
   { id: "timberline", ratio: "kuchera", snowRef: [{ id: "USC00462211", name: "Davis 3SE", ft: 3735, lat: 39.10256, lon: -79.42641 }, { id: "USC00461397", name: "Canaan Valley #2", ft: 3254, lat: 39.0483, lon: -79.4406 }], obs: ["KEKN"], name: "Timberline", place: "Davis, West Virginia", home: true,
-    lat: 39.0369, lon: -79.3964, main: 0, bands: [{ name: "Summit", ft: 4268 }], report: "https://timberlinemountain.com", snowReport: "https://timberlinemountain.com/snow-report/", reportedBase: "timberline", camsPage: "https://timberlinemountain.com/snow-cams/",
-    cams: [{ name: "Summit Snow Cam", embed: "https://watch.hdrelay.io/player.html?cam=cam_timberline_mountain___summit_camera_1796682333805&profile=p_mxdv28fcd5zl&sig=3d3c4c0017e940e14ff3d0e7&exp=1954364061986&dom=" },
-      { name: "Base Cam", embed: "https://watch.hdrelay.io/player.html?cam=cam_timberline_mountain_camera_1796682274246&profile=p_mxdv66egq3yn&sig=0251c14815a041b18513d3ef&exp=1954364078750&dom=" }] },
+    lat: 39.0369, lon: -79.3964, main: 0, bands: [{ name: "Summit", ft: 4268 }], report: "https://timberlinemountain.com", snowReport: "https://timberlinemountain.com/snow-report/", reportedBase: "timberline", camsPage: "https://timberlinemountain.com/snow-cams/" },
   { id: "sevensprings", ratio: "kuchera", snowRef: [{ id: "USC00363928", name: "Hidden Valley", ft: 2876, lat: 40.04204, lon: -79.25661 }], obs: ["2G9"], name: "Seven Springs", place: "Laurel Highlands, Pennsylvania", home: true,
     lat: 40.0221, lon: -79.2938, main: 0, bands: [{ name: "Summit", ft: 2994 }], report: "https://www.7springs.com", camsPage: "https://www.7springs.com/the-mountain/mountain-conditions/mountain-cams.aspx", snowReport: "https://www.7springs.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx" },
   { id: "whitetail", ratio: "kuchera", snowRef: [{ id: "USC00181790", name: "Hagerstown 1E", ft: 532, lat: 39.64034, lon: -77.69778 }], obs: ["KHGR"], name: "Whitetail", place: "Mercersburg, Pennsylvania", home: true,
