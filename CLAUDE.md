@@ -8,17 +8,28 @@ Whistler Blackcomb (BC), plus six close to home (Mac lives near Baltimore): Wisp
 ## How it works
 - `site/index.html`, `site/app.js`: the whole app, plain JS, no build step. Open `site/index.html` directly to try it.
 - Forecasts: the Open-Meteo forecast API. Ski days run 6 PM to 6 PM, with an overnight bar and a daytime bar. Bars are blue for snow, green for rain, blue/green stripes for a mix, and orange for 6"+ days. These colours passed the dataviz palette validator; keep them.
-- Whistler splits rain from snow by wet-bulb temperature at three elevations (Peak, Roundhouse, Village). The US mountains use the model's own snowfall figure, which is effectively 7:1.
+- Whistler splits rain from snow by wet-bulb temperature at three elevations (Peak, Roundhouse, Village). For the US mountains the model decides how much water falls as snow, and each mountain's `ratio` in `site/mountains.js` turns it into snow: `"kuchera"` (Timberline, Seven Springs, Roundtop, Liberty), `"temp"` 8–15:1 (Wisp), or none = the model's own figure, effectively 7:1 (Whitetail). Picked by the Snow ratio check on 2026-12-18. Kuchera needs pressure-level temperatures, which are fetched for every point (and for the ensemble only on Kuchera mountains); if they're missing, it falls back to the temperature-based ratio.
 - Ensemble: 51 European + 31 American runs give the chance of 6"+ per day and a likely range.
 - National Weather Service (US mountains only): alerts, forecast discussion, snow level, NWS snowfall and current conditions. Each mountain's `obs` lists its current-conditions stations. Liberty tries Raven Rock (KXIF/XIF) first, but its NWS id is unconfirmed.
 - Snow on the ground: NOAA NOHRSC for the US mountains, and SNOTEL MF Nooksack and Wells Creek (near Mt. Baker) for Whistler. `scripts/update-ground.mjs` refreshes it in `.github/workflows/publish.yml` four times a day.
 - Wisp's own Earth Networks station is shown as a link only. Its data comes through a private feed, so don't copy it into the app.
 
-## Not done yet
-0. The two GitHub Actions files are in `move-to-github-workflows/` because the chat couldn't write into `.github` on this PC. Move them to `.github/workflows/` (create it), delete the empty folder, then go on.
-1. The repo doesn't exist. Create it public as `PandaSlash/snow-stake`, push, set Pages source to GitHub Actions, and give workflows read and write permission. Mac is signed in with `gh auth login`; ask before each step.
-2. Run the **Snow ratio check** (`.github/workflows/ratio-check.yml` → `scripts/ratio-check.mjs`). It compares four ways of turning water into snow: the model's own snowfall, 10:1, Kuchera, and temperature-based 8–15:1. It checks them against volunteer snowfall stations (`snowRef` in `site/mountains.js`) over the 2024-25 and 2025-26 winters and this season so far. Then switch each US mountain to the method with the smallest typical miss. It has only been tested with made-up data, because Open-Meteo's historical forecast API and ACIS couldn't be reached from the chat's workspace, so check the first real run carefully.
-3. Known weak spots:
+## Repo and publishing
+- Public repo `PandaSlash/snow-stake`, live at https://pandaslash.github.io/snow-stake/. Pages source is GitHub Actions; workflows have read and write permission.
+- Git and the GitHub CLI were installed with winget on 2026-12-18; `gh` is Git's credential helper (expiring token that gh refreshes). Node isn't installed locally; the scripts run in Actions. `.claude/launch.json` serves `site/` on localhost:8765 with Python for testing.
+- The ratio check commits its results with the workflow token, which doesn't trigger Publish, so new results reach the site at the next scheduled publish (within 6 hours).
+
+## Snow ratio check results (2026-12-18, 2024-25 to 2026-12-17)
+Typical miss per storm, model / 10:1 / Kuchera / temp:
+- Wisp, Oakland 1 SE: 5.6 / 4.7 / 5.0 / **4.5″**
+- Timberline, Davis 3SE: 6.8 / 5.9 / **5.3** / 5.3″; Canaan Valley #2: 5.1 / 4.5 / **3.7** / 4.0″
+- Seven Springs, Hidden Valley: 4.5 / 3.4 / **2.8** / 2.8″
+- Whitetail, Hagerstown 1E: **1.4** / 1.5 / 1.6 / 1.5″ (only 7 storms; the model totals only 66% of measured, Kuchera 97%)
+- Roundtop, Harrisburg: 1.7 / 1.2 / **0.9** / 1.2″; Liberty, Cashtown 1S: 1.3 / 1.3 / **1.1** / 1.4″
+- At the high stations even the best method totals only 44–55% of measured snow: the forecast's water itself runs low (e.g. Davis, Jan 1–25, 2025: 3.5″ forecast vs 5.0″ measured, 73″ of snow). Upslope snow is under-forecast before any ratio is applied.
+- The ratio test (all-snow days with measured water) found only 0–2 qualifying days per station, so it doesn't tell us much yet.
+
+## Known weak spots
    - Timberline's current-conditions station is Elkins, about 2,000 ft lower than the summit.
    - Whitetail's snowfall reference is Hagerstown 1E, 15 miles away in the valley at 532 ft.
    - Roundtop and Liberty also have only valley-floor snowfall stations.

@@ -21,14 +21,27 @@ const c2f = c => c * 9 / 5 + 32;
 
 /* ---------- snow maths ---------- */
 // One hour: snow (cm), and how much of the water fell as snow vs rain (mm).
-// Whistler splits rain from snow by wet-bulb temperature at each elevation; elsewhere the model's own snowfall is used.
-function splitHour(byElev, p, s, t, wb) {
+// Whistler splits rain from snow by wet-bulb temperature at each elevation. Elsewhere the model decides how much
+// water fell as snow, and each mountain's `ratio` (picked by the Snow ratio check) turns that water into snow:
+// "kuchera" (Kuchera ratio), "temp" (8 to 15:1 by temperature), or none (the model's own snowfall, about 7:1).
+const LEVELS = [1000, 925, 850, 700, 600, 500];
+const LEVEL_VARS = LEVELS.map(l => `temperature_${l}hPa`).join() + ",surface_pressure";
+const tempRatio = c => Math.min(15, Math.max(8, 10 - c * 0.6));    // colder snow is fluffier
+// Kuchera: from the warmest temperature (K) between the ground and 500 hPa. Same formula as scripts/ratio-check.mjs.
+const kucheraRatio = k => Math.max(0, k > 271.16 ? 12 + 2 * (271.16 - k) : 12 + (271.16 - k));
+function splitHour(byElev, p, s, t, wb, ratio) {
   p = p || 0; s = s || 0;
-  if (!byElev || t == null) { const sw = Math.min(p, s / 0.7); return { snow: s, snowWater: sw, rain: Math.max(0, p - sw) }; }
+  if (!byElev || t == null) { const sw = Math.min(p, s / 0.7); return { snow: ratio == null ? s : sw * ratio / 10, snowWater: sw, rain: Math.max(0, p - sw) }; }
   if (wb == null) wb = t;
   const frac = Math.min(1, Math.max(0, 1.5 - wb));                 // all snow at 0.5C and below, all rain at 1.5C
-  const ratio = Math.min(15, Math.max(8, 10 - t * 0.6));            // colder snow is fluffier
-  return { snow: p * frac * ratio / 10, snowWater: p * frac, rain: p * (1 - frac) };
+  return { snow: p * frac * tempRatio(t) / 10, snowWater: p * frac, rain: p * (1 - frac) };
+}
+// The Kuchera ratio for hour i, or the temperature-based ratio if the upper-air temperatures are missing.
+function hourRatio(h, suffix, i, t, ft) {
+  if (t == null) return null;
+  const sp = h["surface_pressure" + suffix]?.[i] ?? 1013.25 * Math.exp(-ft * .3048 / 8400);
+  const temps = LEVELS.filter(l => l < sp).map(l => h[`temperature_${l}hPa` + suffix]?.[i]).filter(v => v != null);
+  return temps.length >= 2 ? kucheraRatio(Math.max(t, ...temps) + 273.15) : tempRatio(t);
 }
 const sum = (a, k) => a.reduce((n, x) => n + (x[k] || 0), 0);
 // Snow, mix or rain, by how much of the water fell as snow. Orange for any 6"+ day.
@@ -52,12 +65,13 @@ function skiDays(hours, now) {
   });
 }
 // One Open-Meteo location into hours and ski days. Amounts cover the hour before each timestamp.
-function digest(loc, byElev, suffix = "") {
+function digest(loc, byElev, suffix = "", method) {
   const h = loc.hourly, g = k => h[k + suffix] || [];
   const [P, S, T, W, G] = ["precipitation", "snowfall", "temperature_2m", "wet_bulb_temperature_2m", "wind_gusts_10m"].map(g);
-  const now = localAt(Date.now(), loc.utc_offset_seconds);
+  const now = localAt(Date.now(), loc.utc_offset_seconds), ft = (loc.elevation ?? 0) / .3048;
   const hours = h.time.slice(1).map((end, k) => {
-    const i = k + 1, r = splitHour(byElev, P[i], S[i], T[i], W[i]);
+    const i = k + 1, ratio = byElev || T[i] == null ? null : method === "kuchera" ? hourRatio(h, suffix, i, T[i], ft) : method === "temp" ? tempRatio(T[i]) : null;
+    const r = splitHour(byElev, P[i], S[i], T[i], W[i], ratio);
     return { at: h.time[i - 1], missing: P[i] == null && S[i] == null, snow: r.snow / IN, snowWater: r.snowWater / 25.4, rain: r.rain / 25.4,
       f: T[i] == null ? null : c2f(T[i]), wbC: W[i] ?? null, mph: G[i] ?? null };
   });
@@ -68,12 +82,13 @@ const total = (d, n) => sum(d.days.slice(0, n), "snow");
 const quantile = (a, q) => { const s = [...a].sort((x, y) => x - y), i = (s.length - 1) * q, lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
 
 // Ensemble: every run of the European and American ensembles, run through the same snow maths.
-function digestEnsemble(j, byElev) {
+function digestEnsemble(j, byElev, method) {
   const h = j.hourly, runs = [];
   for (const k of Object.keys(h)) {
     if (!k.startsWith("precipitation")) continue;
-    const rest = k.slice(13), d = digest({ utc_offset_seconds: j.utc_offset_seconds, hourly: { time: h.time,
-      precipitation: h[k], snowfall: h["snowfall" + rest], temperature_2m: h["temperature_2m" + rest] } }, byElev);
+    const rest = k.slice(13), hourly = { time: h.time };
+    for (const v of ["precipitation", "snowfall", "temperature_2m", ...LEVEL_VARS.split(",")]) if (h[v + rest]) hourly[v] = h[v + rest];
+    const d = digest({ utc_offset_seconds: j.utc_offset_seconds, elevation: j.elevation, hourly }, byElev, "", method);
     runs.push(d.days.map(x => x.missing ? null : x.snow));
   }
   const odds = Array.from({ length: DAYS }, (_, n) => { const v = runs.map(r => r[n]).filter(x => x != null); return v.length < 10 ? null : v.filter(x => x >= BIG).length / v.length; });
@@ -94,13 +109,13 @@ async function getJSON(url, ms = 20000) {
 const meteoQuery = pts => "latitude=" + pts.map(p => p.lat).join() + "&longitude=" + pts.map(p => p.lon).join() +
   "&elevation=" + pts.map(p => Math.round(p.ft * .3048)).join() + `&timezone=auto&past_days=${PAST}&forecast_days=${DAYS + 1}`;
 const meteoUrl = (pts, extra) => "https://api.open-meteo.com/v1/forecast?" + meteoQuery(pts) +
-  "&hourly=precipitation,snowfall,temperature_2m,wet_bulb_temperature_2m,wind_gusts_10m&wind_speed_unit=mph" + extra;
+  "&hourly=precipitation,snowfall,temperature_2m,wet_bulb_temperature_2m,wind_gusts_10m," + LEVEL_VARS + "&wind_speed_unit=mph" + extra;
 
 const points = MOUNTAINS.flatMap(m => m.bands.map((b, i) => ({ key: m.id + i, m, lat: m.lat, lon: m.lon, ft: b.ft })));
-const sig = "2;" + points.map(p => [p.key, p.lat, p.lon, p.ft].join()).join(";");
+const sig = "3;" + points.map(p => [p.key, p.lat, p.lon, p.ft].join()).join(";");
 function useForecast(saved) {
   const by = {};
-  points.forEach((p, i) => { by[p.key] = digest(saved.raw[i], p.m.byElevation); });
+  points.forEach((p, i) => { by[p.key] = digest(saved.raw[i], p.m.byElevation, "", p.m.ratio); });
   state.forecast = { at: saved.at, by };
 }
 async function refresh() {
@@ -145,11 +160,11 @@ function loadDetail(m) {
   };
   job("models", async () => {
     const j = await getJSON(meteoUrl([main], "&models=" + MODELS.map(x => x[0]).join()));
-    return MODELS.map(([id, name]) => { const d = digest(j, m.byElevation, "_" + id);
+    return MODELS.map(([id, name]) => { const d = digest(j, m.byElevation, "_" + id, m.ratio);
       return { name, totals: [3, 5].map(n => d.days.slice(0, n).some(x => x.missing) ? null : total(d, n)) }; });
   });
   job("ens", async () => digestEnsemble(await getJSON("https://ensemble-api.open-meteo.com/v1/ensemble?" + meteoQuery([main]).replace(`past_days=${PAST}`, "past_days=1") +
-    "&hourly=precipitation,snowfall,temperature_2m&models=ecmwf_ifs025,gfs025", 30000), m.byElevation));
+    "&hourly=precipitation,snowfall,temperature_2m" + (m.ratio === "kuchera" ? "," + LEVEL_VARS : "") + "&models=ecmwf_ifs025,gfs025", 45000), m.byElevation, m.ratio));
   if (!m.snotel) job("nws", () => loadNws(m));
   render();
 }

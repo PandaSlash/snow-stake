@@ -3,6 +3,7 @@
 // `snowRef`: volunteer stations that measure new snow daily (NOAA ACIS ids), used by scripts/ratio-check.mjs.
 //   Most read at about 7 AM; dayEndsHour: 24 marks a midnight-to-midnight station.
 // `obs`: weather stations for "Right now nearby", tried in order; the closest one the NWS lists is used if none answer.
+// `ratio`: how snow water becomes snow, picked by the Snow ratio check: "kuchera" (Kuchera ratio) or "temp" (8 to 15:1 by temperature). Leave it out to use the model's own snowfall.
 // `byElevation: true` splits rain from snow at each band (only worth it on big verticals).
 globalThis.MOUNTAINS = [
   { id: "whistler", name: "Whistler Blackcomb", place: "British Columbia", home: false,
@@ -12,18 +13,18 @@ globalThis.MOUNTAINS = [
     snotel: [
       { id: "1011:WA:SNTL", name: "MF Nooksack", ft: 4970, lat: 48.8245, lon: -121.9295 },
       { id: "909:WA:SNTL", name: "Wells Creek", ft: 4030, lat: 48.8661, lon: -121.7898 } ] },
-  { id: "wisp", snowRef: [{ id: "USC00186620", name: "Oakland 1 SE", ft: 2420, lat: 39.41317, lon: -79.40025 }], obs: ["2G4"], name: "Wisp", place: "Deep Creek Lake, Maryland", home: true,
+  { id: "wisp", ratio: "temp", snowRef: [{ id: "USC00186620", name: "Oakland 1 SE", ft: 2420, lat: 39.41317, lon: -79.40025 }], obs: ["2G4"], name: "Wisp", place: "Deep Creek Lake, Maryland", home: true,
     lat: 39.556, lon: -79.3613, main: 0, bands: [{ name: "Summit", ft: 3115 }], report: "https://www.wispresort.com",
     station: { name: "Wisp's weather station and live camera", url: "https://owc.enterprise.earthnetworks.com/OnlineWeatherCenter.aspx?aid=3183" } },
-  { id: "timberline", snowRef: [{ id: "USC00462211", name: "Davis 3SE", ft: 3735, lat: 39.10256, lon: -79.42641 }, { id: "USC00461397", name: "Canaan Valley #2", ft: 3254, lat: 39.0483, lon: -79.4406 }], obs: ["KEKN"], name: "Timberline", place: "Davis, West Virginia", home: true,
+  { id: "timberline", ratio: "kuchera", snowRef: [{ id: "USC00462211", name: "Davis 3SE", ft: 3735, lat: 39.10256, lon: -79.42641 }, { id: "USC00461397", name: "Canaan Valley #2", ft: 3254, lat: 39.0483, lon: -79.4406 }], obs: ["KEKN"], name: "Timberline", place: "Davis, West Virginia", home: true,
     lat: 39.0369, lon: -79.3964, main: 0, bands: [{ name: "Summit", ft: 4268 }], report: "https://timberlinemountain.com" },
-  { id: "sevensprings", snowRef: [{ id: "USC00363928", name: "Hidden Valley", ft: 2876, lat: 40.04204, lon: -79.25661 }], obs: ["2G9"], name: "Seven Springs", place: "Laurel Highlands, Pennsylvania", home: true,
+  { id: "sevensprings", ratio: "kuchera", snowRef: [{ id: "USC00363928", name: "Hidden Valley", ft: 2876, lat: 40.04204, lon: -79.25661 }], obs: ["2G9"], name: "Seven Springs", place: "Laurel Highlands, Pennsylvania", home: true,
     lat: 40.0221, lon: -79.2938, main: 0, bands: [{ name: "Summit", ft: 2994 }], report: "https://www.7springs.com" },
   { id: "whitetail", snowRef: [{ id: "USC00181790", name: "Hagerstown 1E", ft: 532, lat: 39.64034, lon: -77.69778 }], obs: ["KHGR"], name: "Whitetail", place: "Mercersburg, Pennsylvania", home: true,
     lat: 39.7456, lon: -77.9392, main: 0, bands: [{ name: "Summit", ft: 1800 }], report: "https://www.skiwhitetail.com" },
-  { id: "roundtop", snowRef: [{ id: "USW00014711", name: "Harrisburg International Airport", ft: 299, lat: 40.1962, lon: -76.77249, dayEndsHour: 24 }], obs: ["KCXY"], name: "Roundtop", place: "Lewisberry, Pennsylvania", home: true,
+  { id: "roundtop", ratio: "kuchera", snowRef: [{ id: "USW00014711", name: "Harrisburg International Airport", ft: 299, lat: 40.1962, lon: -76.77249, dayEndsHour: 24 }], obs: ["KCXY"], name: "Roundtop", place: "Lewisberry, Pennsylvania", home: true,
     lat: 40.106, lon: -76.9264, main: 0, bands: [{ name: "Summit", ft: 1335 }], report: "https://www.skiroundtop.com" },
-  { id: "liberty", snowRef: [{ id: "USC00363226", name: "Cashtown 1S", ft: 710, lat: 39.88146, lon: -77.35063 }], obs: ["KXIF", "XIF", "KRSP", "KHGR"], name: "Liberty", place: "Carroll Valley, Pennsylvania", home: true,
+  { id: "liberty", ratio: "kuchera", snowRef: [{ id: "USC00363226", name: "Cashtown 1S", ft: 710, lat: 39.88146, lon: -77.35063 }], obs: ["KXIF", "XIF", "KRSP", "KHGR"], name: "Liberty", place: "Carroll Valley, Pennsylvania", home: true,
     lat: 39.7585, lon: -77.368, main: 0, bands: [{ name: "Summit", ft: 1190 }], report: "https://www.libertymountainresort.com" },
 ];
 

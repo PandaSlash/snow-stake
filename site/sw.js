@@ -1,5 +1,5 @@
 // Keeps the app openable with no signal. Forecast data is stored separately by the app.
-const CACHE = "snow-stake-3";
+const CACHE = "snow-stake-4";
 const FILES = ["./", "index.html", "app.js", "mountains.js", "manifest.webmanifest", "icons/180.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("snow-stake-") && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));
