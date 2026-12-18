@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:40:30.767Z",
+ "updated": "2026-12-18T13:50:44.358Z",
  "seasons": [
   [
    "2024-11-01",
@@ -27,7 +27,216 @@
    "station": "Oakland 1 SE",
    "stationId": "USC00186620",
    "stationFt": 2420,
-   "error": "fetch failed"
+   "measuredTotal": 185.2,
+   "storms": {
+    "model": {
+     "storms": 15,
+     "percentOfMeasured": 28,
+     "typicalMissInches": 5.6,
+     "within30Percent": 0
+    },
+    "ten": {
+     "storms": 15,
+     "percentOfMeasured": 40,
+     "typicalMissInches": 4.7,
+     "within30Percent": 0
+    },
+    "kuchera": {
+     "storms": 15,
+     "percentOfMeasured": 47,
+     "typicalMissInches": 5,
+     "within30Percent": 0
+    },
+    "temp": {
+     "storms": 15,
+     "percentOfMeasured": 49,
+     "typicalMissInches": 4.5,
+     "within30Percent": 0
+    }
+   },
+   "ratioTest": {
+    "days": 1,
+    "measuredRatioMedian": 10.7,
+    "methods": {
+     "model": {
+      "days": 1,
+      "percentOfMeasured": 65,
+      "typicalMissInches": 0.5,
+      "typicalRatio": 7
+     },
+     "ten": {
+      "days": 1,
+      "percentOfMeasured": 93,
+      "typicalMissInches": 0.1,
+      "typicalRatio": 10
+     },
+     "kuchera": {
+      "days": 1,
+      "percentOfMeasured": 117,
+      "typicalMissInches": 0.3,
+      "typicalRatio": 12.5
+     },
+     "temp": {
+      "days": 1,
+      "percentOfMeasured": 108,
+      "typicalMissInches": 0.1,
+      "typicalRatio": 11.6
+     }
+    }
+   },
+   "stormList": [
+    {
+     "start": "2024-11-22",
+     "end": "2024-11-23",
+     "measured": 15,
+     "water": 1,
+     "model": 6.8,
+     "ten": 9.7,
+     "kuchera": 9.4,
+     "temp": 10.2
+    },
+    {
+     "start": "2024-11-29",
+     "end": "2024-11-30",
+     "measured": 2.7,
+     "water": 0.48,
+     "model": 0.5,
+     "ten": 0.7,
+     "kuchera": 0.4,
+     "temp": 0.6
+    },
+    {
+     "start": "2024-12-05",
+     "end": "2024-12-07",
+     "measured": 7,
+     "water": 0.52,
+     "model": 2.2,
+     "ten": 3.1,
+     "kuchera": 3.1,
+     "temp": 3.4
+    },
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-12",
+     "measured": 26.5,
+     "water": 4.34,
+     "model": 6.3,
+     "ten": 9,
+     "kuchera": 13,
+     "temp": 12.1
+    },
+    {
+     "start": "2025-01-15",
+     "end": "2025-01-21",
+     "measured": 22.8,
+     "water": 1.09,
+     "model": 3,
+     "ten": 4.3,
+     "kuchera": 6.3,
+     "temp": 5.4
+    },
+    {
+     "start": "2025-02-17",
+     "end": "2025-02-17",
+     "measured": 7,
+     "water": 1.4,
+     "model": 1.7,
+     "ten": 2.4,
+     "kuchera": 2,
+     "temp": 2.5
+    },
+    {
+     "start": "2025-11-10",
+     "end": "2025-11-11",
+     "measured": 3.5,
+     "water": 0.07,
+     "model": 0.4,
+     "ten": 0.5,
+     "kuchera": 0.5,
+     "temp": 0.6
+    },
+    {
+     "start": "2025-12-11",
+     "end": "2025-12-15",
+     "measured": 13.3,
+     "water": 1.15,
+     "model": 4.1,
+     "ten": 5.9,
+     "kuchera": 7.5,
+     "temp": 7.2
+    },
+    {
+     "start": "2026-01-12",
+     "end": "2026-01-12",
+     "measured": 2,
+     "water": 0.18,
+     "model": 0.4,
+     "ten": 0.6,
+     "kuchera": 0.8,
+     "temp": 0.7
+    },
+    {
+     "start": "2026-01-15",
+     "end": "2026-01-19",
+     "measured": 10.5,
+     "water": 0.59,
+     "model": 2.5,
+     "ten": 3.5,
+     "kuchera": 4.4,
+     "temp": 4.1
+    },
+    {
+     "start": "2026-01-25",
+     "end": "2026-01-30",
+     "measured": 20,
+     "water": 2.44,
+     "model": 6.4,
+     "ten": 9.2,
+     "kuchera": 10.9,
+     "temp": 13.8
+    },
+    {
+     "start": "2026-02-07",
+     "end": "2026-02-07",
+     "measured": 3,
+     "water": 0.26,
+     "model": 0.8,
+     "ten": 1.1,
+     "kuchera": 1.8,
+     "temp": 1.6
+    },
+    {
+     "start": "2026-02-22",
+     "end": "2026-02-27",
+     "measured": 15,
+     "water": 0.55,
+     "model": 5.2,
+     "ten": 7.4,
+     "kuchera": 8.8,
+     "temp": 8.6
+    },
+    {
+     "start": "2026-03-17",
+     "end": "2026-03-18",
+     "measured": 7.5,
+     "water": 0.69,
+     "model": 1.9,
+     "ten": 2.8,
+     "kuchera": 2.9,
+     "temp": 3
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "measured": 0,
+     "water": 0,
+     "model": 1.7,
+     "ten": 2.4,
+     "kuchera": 1.6,
+     "temp": 2.3
+    }
+   ],
+   "closest": "temp"
   },
   {
    "mountain": "Timberline",
