@@ -12,6 +12,7 @@ Whistler Blackcomb (BC), plus six close to home (Mac lives near Baltimore): Wisp
 - Ensemble: 51 European + 31 American runs give the chance of 6"+ per day and a likely range.
 - National Weather Service (US mountains only): alerts, forecast discussion, snow level, NWS snowfall and current conditions. Each mountain's `obs` lists its current-conditions stations. Liberty tries Raven Rock (KXIF/XIF) first, but its NWS id is unconfirmed.
 - Snow on the ground: NOAA NOHRSC for the US mountains, and SNOTEL MF Nooksack and Wells Creek (near Mt. Baker) for Whistler. `scripts/update-ground.mjs` refreshes it in `.github/workflows/publish.yml` four times a day.
+- Mountain reported base ("Base depth" for Whistler): `update-ground.mjs` reads Wisp's "Current Base" and Timberline's "Base Lo/Hi" from their public snow report pages (`snowReport`, readers in `GROUND.parseReported`) into `ground.json` → `reported`. The Vail resorts (Whistler, Seven Springs, Whitetail, Roundtop, Liberty) block automated requests, so they get a "Snow report" link only. Mac decided against scraping around that block, and SnoCountry (all 7 resorts, but a paid key bought by phone) is the licensed alternative if that changes.
 - Wisp's own Earth Networks station is shown as a link only. Its data comes through a private feed, so don't copy it into the app.
 
 ## Repo and publishing
