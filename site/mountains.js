@@ -1,0 +1,56 @@
+// The list of mountains. Edit this file to add, remove or reorder them.
+// `bands`: elevations to forecast; `main` is the one shown on the home screen.
+// `snowRef`: volunteer stations that measure new snow daily (NOAA ACIS ids), used by scripts/ratio-check.mjs.
+//   Most read at about 7 AM; dayEndsHour: 24 marks a midnight-to-midnight station.
+// `obs`: weather stations for "Right now nearby", tried in order; the closest one the NWS lists is used if none answer.
+// `byElevation: true` splits rain from snow at each band (only worth it on big verticals).
+globalThis.MOUNTAINS = [
+  { id: "whistler", name: "Whistler Blackcomb", place: "British Columbia", home: false,
+    lat: 50.07, lon: -122.95, byElevation: true, main: 1,
+    bands: [{ name: "Peak", ft: 7160 }, { name: "Roundhouse", ft: 6069 }, { name: "Village", ft: 2214 }],
+    report: "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+    snotel: [
+      { id: "1011:WA:SNTL", name: "MF Nooksack", ft: 4970, lat: 48.8245, lon: -121.9295 },
+      { id: "909:WA:SNTL", name: "Wells Creek", ft: 4030, lat: 48.8661, lon: -121.7898 } ] },
+  { id: "wisp", snowRef: [{ id: "USC00186620", name: "Oakland 1 SE", ft: 2420, lat: 39.41317, lon: -79.40025 }], obs: ["2G4"], name: "Wisp", place: "Deep Creek Lake, Maryland", home: true,
+    lat: 39.556, lon: -79.3613, main: 0, bands: [{ name: "Summit", ft: 3115 }], report: "https://www.wispresort.com",
+    station: { name: "Wisp's weather station and live camera", url: "https://owc.enterprise.earthnetworks.com/OnlineWeatherCenter.aspx?aid=3183" } },
+  { id: "timberline", snowRef: [{ id: "USC00462211", name: "Davis 3SE", ft: 3735, lat: 39.10256, lon: -79.42641 }, { id: "USC00461397", name: "Canaan Valley #2", ft: 3254, lat: 39.0483, lon: -79.4406 }], obs: ["KEKN"], name: "Timberline", place: "Davis, West Virginia", home: true,
+    lat: 39.0369, lon: -79.3964, main: 0, bands: [{ name: "Summit", ft: 4268 }], report: "https://timberlinemountain.com" },
+  { id: "sevensprings", snowRef: [{ id: "USC00363928", name: "Hidden Valley", ft: 2876, lat: 40.04204, lon: -79.25661 }], obs: ["2G9"], name: "Seven Springs", place: "Laurel Highlands, Pennsylvania", home: true,
+    lat: 40.0221, lon: -79.2938, main: 0, bands: [{ name: "Summit", ft: 2994 }], report: "https://www.7springs.com" },
+  { id: "whitetail", snowRef: [{ id: "USC00181790", name: "Hagerstown 1E", ft: 532, lat: 39.64034, lon: -77.69778 }], obs: ["KHGR"], name: "Whitetail", place: "Mercersburg, Pennsylvania", home: true,
+    lat: 39.7456, lon: -77.9392, main: 0, bands: [{ name: "Summit", ft: 1800 }], report: "https://www.skiwhitetail.com" },
+  { id: "roundtop", snowRef: [{ id: "USW00014711", name: "Harrisburg International Airport", ft: 299, lat: 40.1962, lon: -76.77249, dayEndsHour: 24 }], obs: ["KCXY"], name: "Roundtop", place: "Lewisberry, Pennsylvania", home: true,
+    lat: 40.106, lon: -76.9264, main: 0, bands: [{ name: "Summit", ft: 1335 }], report: "https://www.skiroundtop.com" },
+  { id: "liberty", snowRef: [{ id: "USC00363226", name: "Cashtown 1S", ft: 710, lat: 39.88146, lon: -77.35063 }], obs: ["KXIF", "XIF", "KRSP", "KHGR"], name: "Liberty", place: "Carroll Valley, Pennsylvania", home: true,
+    lat: 39.7585, lon: -77.368, main: 0, bands: [{ name: "Summit", ft: 1190 }], report: "https://www.libertymountainresort.com" },
+];
+
+// Snow on the ground. Used by the app and by the scheduled GitHub job.
+globalThis.GROUND = {
+  noaaUrl: (m) => "https://mapservices.weather.noaa.gov/raster/rest/services/snow/NOHRSC_Snow_Analysis/MapServer/identify?" +
+    new URLSearchParams({ geometry: `${m.lon},${m.lat}`, geometryType: "esriGeometryPoint", sr: "4326", layers: "all:3,7",
+      tolerance: "1", mapExtent: [m.lon - .1, m.lat - .1, m.lon + .1, m.lat + .1].map(n => n.toFixed(4)).join(),
+      imageDisplay: "400,400,96", returnGeometry: "false", f: "json" }),
+  // NOAA gives depth in metres and water content in millimetres.
+  parseNoaa(j) {
+    const px = id => { const r = (j.results || []).find(r => r.layerId === id); const v = parseFloat(r?.attributes?.["Service Pixel Value"]); return v >= 0 && v < 50000 ? v : null; };
+    const d = px(3), w = px(7);
+    if (d === null) throw new Error("NOAA returned no depth");
+    return { depthIn: d * 39.3701, waterIn: w === null ? null : w / 25.4 };
+  },
+  snotelUrl(ids, now = new Date()) {
+    const day = o => new Date(now - o * 864e5).toISOString().slice(0, 10);
+    return "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=" + ids.join() +
+      `&elements=SNWD,WTEQ&duration=DAILY&beginDate=${day(8)}&endDate=${day(0)}`;
+  },
+  parseSnotel(j) {
+    const out = {};
+    for (const s of j) {
+      const get = c => (s.data.find(d => d.stationElement.elementCode === c)?.values || []).filter(v => v.value != null);
+      out[s.stationTriplet] = { depth: get("SNWD"), water: get("WTEQ") };
+    }
+    return out;
+  },
+};

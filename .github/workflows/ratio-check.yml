@@ -1,0 +1,20 @@
+name: Snow ratio check
+on:
+  workflow_dispatch:
+  schedule: [{ cron: "17 12 1 12,1,2,3,4 *" }]   # also on the 1st of each month, December to April
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node scripts/ratio-check.mjs
+      - name: Save the results to the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f site/data/ratio-check.json
+          git diff --cached --quiet || (git commit -m "Snow ratio check results" && git push)
