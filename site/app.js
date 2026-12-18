@@ -309,7 +309,7 @@ function detailView(m) {
     `<h2>Totals</h2><table><tr><th>Period</th><th>Snow</th>${onMain ? "<th>Likely range</th>" : ""}</tr><tr><td>Last 24 hours (modeled)</td><td>${inch(d.last24)}</td>${onMain ? "<td></td>" : ""}</tr>` +
       [3, 5, 10].map(n => { const r = ens?.ranges[n]; return `<tr><td>Next ${n} days</td><td>${inch(total(d, n))}</td>${onMain ? `<td>${r ? (Math.round(r[1]) < 1 ? "0–1″" : `${Math.round(r[0])}–${Math.max(1, Math.round(r[1]))}″`) : ex.ens === "loading" ? "…" : "–"}</td>` : ""}</tr>`; }).join("") + `</table>` +
     (onMain ? `<p class="note" style="margin-top:8px">${ens ? `Likely range is the middle half of ${ens.count} runs of the European and American ensembles.` : ex.ens === "failed" ? "The likely range didn't load. Tap Refresh to try again." : ""}</p>` : "") +
-    groundView(m) + reportedView(m) +
+    groundView(m) + reportedView(m) + camsView(m) +
     (m.home ? `<h2>Snowmaking weather</h2><div class="reading"><span class="num">${d.next72.filter(h => h.wbC != null && h.wbC <= -2.2).length} hr</span><span class="note">of the next 72 are cold and dry enough to make snow (wet-bulb 28° or lower). Resorts here depend on it.</span></div>` : "") +
     modelView(m, ex, nws) +
     `<h2>Day by day</h2><table><tr><th>Day</th><th>Snow</th><th>Rain</th>${onMain && ens ? "<th>6″+</th>" : ""}<th>Hi / Lo</th></tr>${d.days.map((y, i) => `<tr><td>${dayFmt(y.date, { weekday: "short", day: "numeric" })}</td><td class="${y.snow >= 1 ? "hit" : ""}">${y.missing ? "–" : inch(y.snow)}</td><td>${y.rain < .01 ? "–" : y.rain.toFixed(2) + "″"}</td>${onMain && ens ? `<td>${pct(ens.odds[i])}</td>` : ""}<td>${deg(y.hi)} / ${deg(y.lo)}</td></tr>`).join("")}</table>` +
@@ -331,6 +331,29 @@ function nowView(m, nws) {
   return `<h2>Right now nearby</h2><div class="reading"><span class="num">${deg(t)}</span><span class="note"><strong>${esc(o.name)}</strong>${o.elevFt ? ` (${Math.round(o.elevFt).toLocaleString()} ft)` : ""}, ${(n => n < 1 ? "less than a mile" : n === 1 ? "1 mile" : n + " miles")(miles(m, { lat: o.geometry?.coordinates?.[1] ?? m.lat, lon: o.geometry?.coordinates?.[0] ?? m.lon }))} away${o.textDescription ? ". " + esc(o.textDescription) : ""}${wind != null ? `. Wind ${Math.round(wind)} mph` : ""}${gust != null ? `, gusts ${Math.round(gust)}` : ""}. Observed ${when(Date.parse(o.timestamp))}</span></div>` +
     (m.station ? `<p class="note"><a href="${m.station.url}" target="_blank" rel="noopener">${m.station.name}</a> reads the base directly.</p>` : "");
 }
+// Live cams. Players that allow it open full screen in the app (outside #app, so redraws don't restart them);
+// the rest link to the resort's cam page.
+function camsView(m) {
+  if (!m.camsPage) return "";
+  const link = `<div class="links"><a href="${m.camsPage}" target="_blank" rel="noopener">${m.cams ? "All cams on the resort's site" : "Live cams"}</a></div>`;
+  if (!m.cams) return `<h2>Mountain cams</h2>` + link + `<p class="note">These cams only play on the resort's own site, so they open there.</p>`;
+  const fresh = Math.floor(Date.now() / 3e5);                       // new preview photo every 5 minutes
+  return `<h2>Mountain cams</h2><div class="cams">` + m.cams.map((c, i) => `<button class="cam" data-cam="${i}" aria-label="Watch ${c.name} live">` +
+    (c.still ? `<img src="${c.still}?t=${fresh}" alt="" loading="lazy" onerror="this.remove()">` : "") +
+    `<span class="cam-play" aria-hidden="true"></span><span class="cam-name">${c.name}${c.note ? `<small>${c.note}</small>` : ""}</span></button>`).join("") + `</div>` + link;
+}
+function openCam(c, from) {
+  closeCam();
+  const o = document.createElement("div");
+  o.className = "cam-view"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", c.name);
+  o.innerHTML = `<div class="cam-bar"><strong>${c.name}</strong><button data-close>Close</button></div>` +
+    `<div class="cam-frame"><iframe src="${c.embed}" title="${c.name}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  o.querySelector("[data-close]").addEventListener("click", () => { closeCam(); $app.querySelector(`[data-cam="${from?.dataset.cam}"]`)?.focus(); });
+  document.body.append(o); document.body.classList.add("cam-open");
+  o.querySelector("[data-close]").focus();
+}
+function closeCam() { document.querySelector(".cam-view")?.remove(); document.body.classList.remove("cam-open"); }
+addEventListener("keydown", e => { if (e.key === "Escape") closeCam(); });
 // The resort's own posted base: read by the scheduled job for Wisp and Timberline, a link for the rest.
 function reportedView(m) {
   if (!m.snowReport) return "";
@@ -389,13 +412,14 @@ $app.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if ("refresh" in d) return refresh();
   if ("back" in d) { location.hash = ""; return; }
+  if (d.cam) { const c = MOUNTAINS.find(x => x.id === state.open)?.cams?.[+d.cam]; if (c) openCam(c, b); return; }
   if (d.open) { homeScroll = scrollY; location.hash = d.open; return; }
   if (d.span) { state.span = +d.span; store.set("span", state.span); }
   if (d.band) state.band = +d.band;
   if (d.day) { state.day = +d.day; state.keepHours = false; }
   render();
 });
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => { closeCam(); route(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (state.forecast?.at || 0) > 18e5) refresh(); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
